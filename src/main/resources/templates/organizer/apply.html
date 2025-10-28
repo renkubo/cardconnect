@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>オーガナイザー申請 - カードコネクト</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+	<header>
+		<h1>オーガナイザー申請</h1>
+	</header>
+
+	<main>
+		<section>
+			<p>オーガナイザー申請フォームです。<br>
+				承認後、イベントや大会を開催できるようになります。</p>
+
+			<form th:action="@{/organizer/apply}" method="post">
+				<label for="reason">申請理由（必須）:</label><br>
+				<textarea id="reason" name="reason" rows="4" cols="50" required></textarea><br><br>
+
+				<label for="experience">カードゲーム関連の経験（任意）:</label><br>
+				<textarea id="experience" name="experience" rows="3" cols="50"></textarea><br><br>
+
+				<button type="submit">申請する</button>
+			</form>
+
+			<br>
+			<a th:href="@{/dashboard}">ダッシュボードへ戻る</a>
+		</section>
+	</main>
+</body>
+
+</html>

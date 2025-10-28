@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>プロフィール</title>
+</head>
+
+<body>
+	<h1>プロフィール</h1>
+
+	<div>
+		<img th:src="${user.discordAvatar}" alt="Avatar" width="100">
+	</div>
+	<div>
+		<p>プレイヤーネーム: <span th:text="${user.playerName}"></span></p>
+		<p>Discordユーザー名: <span th:text="${user.discordUsername}"></span></p>
+		<p>メール: <span th:text="${user.discordEmail}"></span></p>
+		<p>権限: <span th:text="${user.role.name()}"></span></p>
+	</div>
+
+	<!-- 主催者申請状況 -->
+	<h2>主催者申請状況</h2>
+
+	<!-- ビジターのみ申請フォームを表示 -->
+	<div th:if="${isVisitor}">
+		<p>まだ主催者申請は行っていません。</p>
+		<a th:href="@{/organizer/request}">申請する</a>
+	</div>
+
+	<!-- オーガナイザー承認済みの場合 -->
+	<div th:if="${isOrganizer}">
+		<p>あなたはオーガナイザーです。</p>
+	</div>
+
+	<!-- マスター承認済みの場合 -->
+	<div th:if="${isMaster}">
+		<p>あなたはマスター権限を持っています。</p>
+	</div>
+
+	<!-- ナビゲーション -->
+	<div>
+		<a th:href="@{/dashboard}">ダッシュボードへ戻る</a>
+		<a th:href="@{/profile/edit}">プロフィール編集</a>
+	</div>
+</body>
+
+</html>

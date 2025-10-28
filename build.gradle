@@ -1,0 +1,241 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.4'
+    id 'io.spring.dependency-management' version '1.1.6'
+    id 'org.flywaydb.flyway' version '10.8.1'
+    id 'eclipse'
+}
+
+group = 'com.cardconnect'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // ========================================
+    // Spring Boot Core
+    // ========================================
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    
+    // ========================================
+    // Security & OAuth2
+    // ========================================
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
+    implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
+    
+    // ========================================
+    // Database
+    // ========================================
+    runtimeOnly 'org.postgresql:postgresql:42.7.4'
+    runtimeOnly 'com.h2database:h2'  // 開発・テスト用
+    
+    // ========================================
+    // Flyway（DBマイグレーション）
+    // ========================================
+    implementation 'org.flywaydb:flyway-core'
+    implementation 'org.flywaydb:flyway-database-postgresql'
+    
+    // ========================================
+    // Discord API（JDA）
+    // ========================================
+    implementation 'net.dv8tion:JDA:5.0.0-beta.20'
+    
+    // ========================================
+    // QR Code Generation
+    // ========================================
+    implementation 'com.google.zxing:core:3.5.3'
+    implementation 'com.google.zxing:javase:3.5.3'
+    
+    // ========================================
+    // Utilities
+    // ========================================
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    
+    // ========================================
+    // Development Tools
+    // ========================================
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    
+    // ========================================
+    // Testing
+    // ========================================
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// ========================================
+// Test Configuration
+// ========================================
+test {
+    useJUnitPlatform()
+    // テストをスキップしたい場合はコメント解除
+    // enabled = false
+}
+
+// ========================================
+// JAR Configuration
+// ========================================
+bootJar {
+    archiveFileName = 'cardconnect.jar'
+}
+
+// ========================================
+// Encoding Configuration
+// ========================================
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+// ========================================
+// Eclipse Configuration
+// ========================================
+eclipse {
+    classpath {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+    
+    jdt {
+        sourceCompatibility = 21
+        targetCompatibility = 21
+    }
+}
+
+// ========================================
+// Flyway Configuration
+// ========================================
+flyway {
+    url = project.findProperty('flyway.url') ?: System.getenv('DB_URL') ?: 'jdbc:postgresql://localhost:5432/cardconnect'
+    user = project.findProperty('flyway.user') ?: System.getenv('DB_USER') ?: 'cardconnect'
+    password = project.findProperty('flyway.password') ?: System.getenv('DB_PASSWORD') ?: 'password'
+    schemas = ['public']
+    locations = ['classpath:db/migration']
+    cleanDisabled = false
+    baselineOnMigrate = true
+    validateOnMigrate = true
+    outOfOrder = false
+    encoding = 'UTF-8'
+}
+
+// ========================================
+// Flyway Tasks Definition
+// ========================================
+tasks.register('flywayClean', org.flywaydb.gradle.task.FlywayCleanTask) {
+    group = 'flyway'
+    description = 'データベーススキーマを完全にクリーンアップします（開発環境のみ）'
+    url = flyway.url
+    user = flyway.user
+    password = flyway.password
+    schemas = flyway.schemas
+    locations = flyway.locations
+    cleanDisabled = flyway.cleanDisabled
+}
+
+tasks.register('flywayMigrate', org.flywaydb.gradle.task.FlywayMigrateTask) {
+    group = 'flyway'
+    description = '保留中のマイグレーションをすべて適用します'
+    url = flyway.url
+    user = flyway.user
+    password = flyway.password
+    schemas = flyway.schemas
+    locations = flyway.locations
+    baselineOnMigrate = flyway.baselineOnMigrate
+    validateOnMigrate = flyway.validateOnMigrate
+    outOfOrder = flyway.outOfOrder
+}
+
+tasks.register('flywayInfo', org.flywaydb.gradle.task.FlywayInfoTask) {
+    group = 'flyway'
+    description = '現在のマイグレーション状態を表示します'
+    url = flyway.url
+    user = flyway.user
+    password = flyway.password
+    schemas = flyway.schemas
+    locations = flyway.locations
+}
+
+tasks.register('flywayValidate', org.flywaydb.gradle.task.FlywayValidateTask) {
+    group = 'flyway'
+    description = 'マイグレーションファイルの整合性を検証します'
+    url = flyway.url
+    user = flyway.user
+    password = flyway.password
+    schemas = flyway.schemas
+    locations = flyway.locations
+}
+
+tasks.register('flywayBaseline', org.flywaydb.gradle.task.FlywayBaselineTask) {
+    group = 'flyway'
+    description = '既存データベースにベースラインを設定します'
+    url = flyway.url
+    user = flyway.user
+    password = flyway.password
+    schemas = flyway.schemas
+}
+
+tasks.register('flywayRepair', org.flywaydb.gradle.task.FlywayRepairTask) {
+    group = 'flyway'
+    description = 'マイグレーション履歴テーブルを修復します'
+    url = flyway.url
+    user = flyway.user
+    password = flyway.password
+    schemas = flyway.schemas
+}
+
+// ========================================
+// Custom Tasks
+// ========================================
+
+// データベース初期化タスク（開発環境用）
+tasks.register('dbReset') {
+    group = 'database'
+    description = 'データベースをクリーンして再マイグレーション（開発環境専用）'
+    dependsOn 'flywayClean', 'flywayMigrate'
+    
+    doLast {
+        println '================================================'
+        println '  データベースのリセットが完了しました'
+        println '================================================'
+    }
+}
+
+// マイグレーション状態確認タスク
+tasks.register('dbStatus') {
+    group = 'database'
+    description = 'データベースとマイグレーションの状態を表示'
+    dependsOn 'flywayInfo'
+    
+    doLast {
+        println '================================================'
+        println '  マイグレーション状態確認完了'
+        println '================================================'
+    }
+}
+
+// ========================================
+// Gradle Wrapper Configuration
+// ========================================
+tasks.named('wrapper') {
+    gradleVersion = '8.5'
+    distributionType = Wrapper.DistributionType.ALL
+}

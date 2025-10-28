@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>主催者申請フォーム</title>
+</head>
+
+<body>
+	<h1>主催者申請フォーム</h1>
+
+	<div>
+		<p>プレイヤーネーム: <span th:text="${user.playerName}"></span></p>
+		<p>Discordユーザー名: <span th:text="${user.discordUsername}"></span></p>
+		<p>メール: <span th:text="${user.discordEmail}"></span></p>
+	</div>
+
+	<!-- 既存申請がある場合の表示 -->
+	<div th:if="${existingRequest != null}">
+		<p>申請状態: <span th:text="${existingRequest.status}"></span></p>
+		<p>申請理由: <span th:text="${existingRequest.message}"></span></p>
+		<p>申請はすでに送信されています。審査結果をお待ちください。</p>
+	</div>
+
+	<!-- 新規申請フォーム（既存申請がない場合のみ表示） -->
+	<div th:if="${existingRequest == null}">
+		<form th:action="@{/organizer/request}" method="post">
+			<label for="message">申請理由（任意）:</label><br>
+			<textarea id="message" name="message" rows="4" cols="50"></textarea><br><br>
+			<button type="submit">申請する</button>
+		</form>
+	</div>
+
+	<!-- 成功・エラーメッセージ表示 -->
+	<div th:if="${success != null}">
+		<p th:text="${success}" style="color: green;"></p>
+	</div>
+	<div th:if="${error != null}">
+		<p th:text="${error}" style="color: red;"></p>
+	</div>
+
+	<!-- ナビゲーション -->
+	<div>
+		<a th:href="@{/dashboard}">ダッシュボードへ戻る</a>
+		<a th:href="@{/profile}">プロフィールへ戻る</a>
+	</div>
+</body>
+
+</html>

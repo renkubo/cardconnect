@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>主催者申請一覧</title>
+</head>
+
+<body>
+	<h1>主催者申請一覧</h1>
+
+	<table border="1">
+		<tr>
+			<th>ユーザー名</th>
+			<th>申請理由</th>
+			<th>状態</th>
+			<th>操作</th>
+		</tr>
+		<tr th:each="req : ${requests}">
+			<td th:text="${req.user.playerName}"></td>
+			<td th:text="${req.message}"></td>
+			<td th:text="${req.status}"></td>
+			<td>
+				<form th:action="@{/organizer/admin/approve/{id}(id=${req.id})}" method="post" style="display:inline">
+					<button type="submit" th:disabled="${req.status != 'PENDING'}">承認</button>
+				</form>
+				<form th:action="@{/organizer/admin/reject/{id}(id=${req.id})}" method="post" style="display:inline">
+					<button type="submit" th:disabled="${req.status != 'PENDING'}">却下</button>
+				</form>
+			</td>
+		</tr>
+	</table>
+
+	<a href="/dashboard">ダッシュボードに戻る</a>
+</body>
+
+</html>

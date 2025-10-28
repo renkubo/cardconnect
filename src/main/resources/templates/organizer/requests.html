@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>オーガナイザー申請一覧 - カードコネクト</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+	<header>
+		<h1>オーガナイザー申請一覧</h1>
+	</header>
+
+	<main>
+		<section>
+			<p>承認または拒否を選択してください。</p>
+
+			<table border="1" cellpadding="8" cellspacing="0">
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>ユーザー名</th>
+						<th>理由</th>
+						<th>経験</th>
+						<th>ステータス</th>
+						<th>操作</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="req : ${requests}">
+						<td th:text="${req.id}"></td>
+						<td th:text="${req.user.playerName}"></td>
+						<td th:text="${req.reason}"></td>
+						<td th:text="${req.experience}"></td>
+						<td th:text="${req.status}"></td>
+						<td>
+							<form th:action="@{/organizer/approve}" method="post" style="display:inline;">
+								<input type="hidden" name="id" th:value="${req.id}" />
+								<button type="submit">承認</button>
+							</form>
+							<form th:action="@{/organizer/reject}" method="post" style="display:inline;">
+								<input type="hidden" name="id" th:value="${req.id}" />
+								<button type="submit">拒否</button>
+							</form>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<br>
+			<a th:href="@{/dashboard}">ダッシュボードへ戻る</a>
+		</section>
+	</main>
+</body>
+
+</html>

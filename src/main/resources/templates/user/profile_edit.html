@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>プロフィール編集 - カードコネクト</title>
+	<style>
+		body {
+			font-family: sans-serif;
+			background: #f9fafb;
+			text-align: center;
+			padding: 60px 20px;
+		}
+
+		.card {
+			background: #fff;
+			padding: 30px;
+			border-radius: 16px;
+			display: inline-block;
+			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+			width: 400px;
+		}
+
+		input {
+			width: 100%;
+			padding: 8px;
+			margin: 8px 0;
+			border-radius: 8px;
+			border: 1px solid #ccc;
+		}
+
+		button {
+			padding: 10px 20px;
+			background: #667eea;
+			color: #fff;
+			border: none;
+			border-radius: 8px;
+			cursor: pointer;
+		}
+
+		button:hover {
+			background: #5a67d8;
+		}
+
+		a {
+			display: inline-block;
+			margin-top: 15px;
+			padding: 8px 16px;
+			background: #48bb78;
+			color: #fff;
+			text-decoration: none;
+			border-radius: 8px;
+		}
+
+		a:hover {
+			background: #38a169;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="card">
+		<h2>プロフィール編集</h2>
+		<form th:action="@{/profile/edit}" method="post">
+			<label>プレイヤーネーム</label>
+			<input type="text" name="playerName" th:value="${user.playerName}" required>
+			<button type="submit">更新</button>
+		</form>
+		<a th:href="@{/profile}">プロフィールへ戻る</a>
+	</div>
+</body>
+
+</html>

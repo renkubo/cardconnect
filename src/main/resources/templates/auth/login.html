@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>ログイン - カードコネクト</title>
+	<style>
+		body {
+			font-family: sans-serif;
+			background: #f9fafb;
+			text-align: center;
+			padding: 80px 20px;
+		}
+
+		.card {
+			background: #fff;
+			display: inline-block;
+			padding: 40px;
+			border-radius: 16px;
+			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+		}
+
+		a.button {
+			display: inline-block;
+			margin-top: 20px;
+			padding: 10px 20px;
+			background: #7289da;
+			color: #fff;
+			text-decoration: none;
+			border-radius: 8px;
+		}
+
+		a.button:hover {
+			background: #5b6eae;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="card">
+		<h1>カードコネクトにログイン</h1>
+		<p>Discord アカウントでログインしてください</p>
+		<a class="button" th:href="@{/oauth2/authorization/discord}">Discordでログイン</a>
+	</div>
+</body>
+
+</html>

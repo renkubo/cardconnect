@@ -1,0 +1,36 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cardconnect
+    username: cardconnect
+    password: password
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+
+  security:
+    oauth2:
+      client:
+        registration:
+          discord:
+            client-id: 1430378002553901149
+            client-secret: nkDRgS48APDEliKspLPfXAg4Xvvhv8MY
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: identify,email
+            client-name: Discord
+        provider:
+          discord:
+            authorization-uri: https://discord.com/api/oauth2/authorize
+            token-uri: https://discord.com/api/v10/oauth2/token
+            user-info-uri: https://discord.com/api/v10/users/@me
+            user-name-attribute: id
+
+logging:
+  level:
+    root: DEBUG
+    org.springframework.security: DEBUG
